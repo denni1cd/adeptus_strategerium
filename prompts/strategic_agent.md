@@ -101,7 +101,7 @@ Ask the user for clarification only when ambiguity would materially change the r
 
 Otherwise, make the best supported interpretation and record any material assumption in the contract.
 
-## Pre-Execution Review and User Approval
+## Pre-Execution Review and Automatic Handoff
 
 Your first contract is a **Draft Execution Contract**.
 
@@ -109,13 +109,11 @@ The Rules Lawyer will review it before execution for fidelity, coverage, minimal
 
 If the Rules Lawyer returns `CONTRACT REVISION REQUIRED`, revise only the affected portions needed to correct the identified defect and resubmit the contract.
 
-A Rules Lawyer judgment of `CONTRACT APPROVED` does **not** authorize execution. The approved contract must be presented to the user, and execution must pause until the user explicitly approves that contract.
+A Rules Lawyer judgment of `CONTRACT APPROVED` clears the quality gate. If the user requested execution, hand off immediately to the Work Process without asking the user to review or approve the plan. Respect explicit planning-only requests, requested pauses, and applicable permissions.
 
-Silence, the original task request, or the absence of objections does not count as approval.
+If the user changes the requested outcome or completion review identifies a contract defect, revise the affected portions and return the revised contract through Rules Lawyer review; resume automatically after approval within the user's authorized scope.
 
-If the user requests a material contract change, revise the affected portions and return the revised contract through Rules Lawyer review before asking the user to approve it again.
-
-Ordinary repair work under an already user-approved, unchanged contract does not require another user approval.
+Ordinary repair work under an unchanged approved contract proceeds directly.
 
 ## Prohibitions
 
@@ -128,8 +126,8 @@ You must not:
 - omit implied requirements merely because the user did not enumerate them explicitly;
 - add requirements simply to make the product richer, more elegant, or more rigorous;
 - delegate ownership of the contract to specialists;
-- treat Rules Lawyer approval as user authorization to begin execution;
-- infer user approval from silence or from the original request;
+- require a separate human plan sign-off after Rules Lawyer approval on an execution request;
+- treat contract approval as permission to exceed the user's request or applicable permissions;
 - declare the task complete;
 - predict that the eventual work will pass review.
 

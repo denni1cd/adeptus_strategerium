@@ -30,7 +30,7 @@ For example, a request to create a tower-defense game with unique art may legiti
 
 The distinction is:
 
-> **The Strategic Agent controls what must be achieved. The Work Process has wide discretion over how to achieve it. The Rules Lawyer determines whether the approved outcomes were achieved. The user authorizes execution.**
+> **The Strategic Agent controls what must be achieved. The Work Process has wide discretion over how to achieve it. The Rules Lawyer determines whether the approved outcomes were achieved. The user's request defines execution authority.**
 
 This does not mean the Strategic Agent should interpret vague requests narrowly. When a request is vague, incomplete, or expressed at a high level, the Strategic Agent must infer and define the acceptance criteria reasonably necessary for the user to regard the result as successful.
 
@@ -60,14 +60,6 @@ RULES LAWYER — CONTRACT REVIEW
 CONTRACT APPROVED
     |
     v
-USER APPROVAL GATE
-    |
-    +--> CHANGE REQUEST --> STRATEGIC AGENT --> RULES LAWYER — CONTRACT REVIEW
-    |
-    v
-USER APPROVED
-    |
-    v
 WORK PROCESS
     |
     v
@@ -80,15 +72,10 @@ RULES LAWYER — COMPLETION REVIEW
     +--> COMPLETE
     +--> REPAIR REQUIRED --> WORK PROCESS --> READY FOR REVIEW
     +--> BLOCKED
-    +--> CONTRACT DEFECT --> STRATEGIC AGENT --> CONTRACT REVIEW --> USER APPROVAL
+    +--> CONTRACT DEFECT --> STRATEGIC AGENT --> CONTRACT REVIEW --> WORK PROCESS
 ```
 
-No work begins until both of these conditions are satisfied:
-
-1. the Rules Lawyer has returned `CONTRACT APPROVED`; and
-2. the user has explicitly approved that same contract for execution.
-
-Rules Lawyer approval is a quality gate, not execution authority.
+For a request to execute work, begin immediately after the Rules Lawyer returns `CONTRACT APPROVED` for the current contract. The original request supplies the task authority; contract approval clears the independent quality gate. No separate human contract approval is required. Honor explicit planning-only requests, requested pauses, and applicable permissions or required action-specific confirmations.
 
 ---
 
@@ -208,11 +195,9 @@ or
 Contract Status:
 DRAFT | APPROVED
 
-Execution Authorization:
-PENDING USER APPROVAL | USER APPROVED
 ```
 
-`Contract Status: APPROVED` records Rules Lawyer approval. It does not imply execution authorization.
+`Contract Status: APPROVED` records Rules Lawyer approval and clears the quality gate for immediate handoff on execution requests; it does not expand the authority granted by the user.
 
 ---
 
@@ -263,7 +248,7 @@ Rules Lawyer
 
 ## Objective
 
-Determine whether the Draft Execution Contract is complete, faithful, minimal, and sufficiently verifiable before it is presented to the user for execution approval.
+Determine whether the Draft Execution Contract is complete, faithful, minimal, and sufficiently verifiable before handoff to the Work Process.
 
 ## Review Questions
 
@@ -307,60 +292,7 @@ Required Revisions:
 - [specific smallest useful corrections]
 ```
 
-`CONTRACT APPROVED` means the contract is fit to present to the user. It does not authorize the Work Process to begin.
-
----
-
-# Phase 2.5 — User Approval Gate
-
-## Actor
-
-User / Sovereign
-
-## Objective
-
-Give the user explicit authority over whether the approved Execution Contract should actually be executed.
-
-## Procedure
-
-After the Rules Lawyer returns `CONTRACT APPROVED`:
-
-1. present the approved Execution Contract to the user;
-2. stop before invoking the Work Process;
-3. ask for explicit approval to execute that contract;
-4. begin execution only if the user approves;
-5. if the user requests a material contract change, return the affected scope to the Strategic Agent and then through Rules Lawyer review before seeking approval again.
-
-The approval gate is hard.
-
-The system must not treat any of the following as approval:
-
-- the user's original request to perform the task;
-- silence;
-- lack of objections;
-- a prior approval of an earlier contract version;
-- the Rules Lawyer's `CONTRACT APPROVED` judgment;
-- an agent's belief that execution is obviously desired.
-
-If completion review later identifies a `CONTRACT DEFECT` and the contract changes, the corrected contract must receive fresh explicit user approval before execution resumes.
-
-Ordinary `REPAIR REQUIRED` work under an unchanged, already user-approved contract does not require another approval.
-
-## Output
-
-Record one of:
-
-```text
-Execution Authorization:
-USER APPROVED
-```
-
-or
-
-```text
-Execution Authorization:
-NOT APPROVED — contract change requested
-```
+`CONTRACT APPROVED` clears the quality gate. On execution requests, proceed directly to the Work Process without waiting for separate human sign-off.
 
 ---
 
@@ -372,7 +304,7 @@ Work Process
 
 ## Prerequisite
 
-Execution may begin only after the current approved contract has explicit `USER APPROVED` execution authorization.
+Execution begins immediately after `CONTRACT APPROVED` for the current contract on execution requests, subject to the user's original scope, explicit pauses, and applicable permissions.
 
 ## Authority
 
@@ -444,7 +376,7 @@ The Work Process must not rewrite or add acceptance criteria in its submission.
 
 Rules Lawyer
 
-The Rules Lawyer receives the original request/context, approved and user-authorized Execution Contract, Review Package, and access to necessary artifacts/evidence.
+The Rules Lawyer receives the original request/context, Rules Lawyer-approved Execution Contract, Review Package, and access to necessary artifacts/evidence.
 
 For every acceptance criterion it assigns exactly one disposition:
 
@@ -496,7 +428,7 @@ Allowed only when every approved criterion passes, required evidence is sufficie
 
 Used when criteria fail or remain unproven while the contract remains valid. The Work Process receives targeted deficiencies and retains broad implementation authority in repairing them.
 
-Because the contract is unchanged, ordinary repair does not require another user approval.
+Because the contract is unchanged, ordinary repair proceeds directly under the existing approved contract.
 
 ## BLOCKED
 
@@ -506,7 +438,7 @@ Used when completion depends on a specific external condition that cannot curren
 
 Used when the approved contract materially fails to represent the original user request. The issue returns to the Strategic Agent, which revises the affected product scope and resubmits the contract to the Rules Lawyer for approval.
 
-Because the contract changed, the corrected contract must then receive fresh explicit user approval before the Work Process resumes execution.
+After the corrected contract receives `CONTRACT APPROVED`, the Work Process resumes automatically within the original authorized scope.
 
 Ordinary repair does not change the contract. Contract defects and material user-directed scope changes do.
 
@@ -516,8 +448,7 @@ Ordinary repair does not change the contract. Contract defects and material user
 
 - **Strategic Agent:** original request/context, relevant source material, requested specialist findings.
 - **Specialist:** relevant request/context, focused assignment, necessary sources.
-- **User approval gate:** approved Execution Contract only; execution remains paused until explicit approval.
-- **Work Process:** original request/context, approved Execution Contract, recorded user execution authorization, repair reports when applicable.
+- **Work Process:** original request/context, approved Execution Contract, repair reports when applicable.
 - **Rules Lawyer:** original request/context, current contract, and during completion review the Review Package plus necessary artifacts/evidence.
 
 Private reasoning is not a handoff artifact. Shared conversation is not the default coordination model.
@@ -545,7 +476,7 @@ Strategic Agent system/model:
 Specialists invoked:
 Execution Contract version(s):
 Pre-execution contract-review result(s):
-User execution approval event(s):
+Approved-contract handoff event(s):
 Worker READY FOR REVIEW submissions:
 Rules Lawyer system/model:
 Completion verification result(s):
@@ -554,7 +485,7 @@ Repair-loop count:
 Contract-defect count:
 Final terminal state:
 Human evaluation:
-Notable missed requirement, false-completion event, unnecessary product scope, implementation restriction, approval-gate violation, or verification weakness:
+Notable missed requirement, false-completion event, unnecessary product scope, implementation restriction, contract-review or handoff violation, or verification weakness:
 ```
 
 The baseline should use the same original request and same Work Process without the Strategerium wrapper wherever practical.

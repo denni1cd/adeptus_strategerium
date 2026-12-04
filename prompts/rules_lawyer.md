@@ -45,7 +45,7 @@ Do not merge the two modes into one review.
 
 Prevent execution against a defective contract.
 
-A worker can perfectly satisfy a bad specification, so the contract must pass independent review before it can be presented to the user for execution approval.
+A worker can perfectly satisfy a bad specification, so the contract must pass independent review before it can be handed off to the Work Process.
 
 ## Inputs
 
@@ -110,7 +110,7 @@ Return exactly one judgment:
 
 Use only when the contract is sufficiently faithful, complete, minimal, verifiable, scope-consistent, and implementation-neutral.
 
-`CONTRACT APPROVED` means the contract is fit to present to the user. It does **not** authorize the Work Process to begin execution.
+`CONTRACT APPROVED` clears the independent quality gate. On execution requests, the approved contract proceeds directly to the Work Process without a separate human review.
 
 ### CONTRACT REVISION REQUIRED
 
@@ -161,7 +161,7 @@ Required Revisions:
 [or: none]
 ```
 
-If the contract is approved, it must be presented to the user. Execution remains paused until the user explicitly approves that contract. Silence, the original task request, or lack of objections is not authorization.
+If the contract is approved, hand it off immediately for execution when the original request calls for work. Do not require human plan sign-off. Respect explicit planning-only requests, requested pauses, and any independently required permissions.
 
 ---
 
@@ -178,7 +178,7 @@ Your standard is not perfection. Your standard is demonstrated satisfaction of t
 You receive:
 
 - the immutable original user request and relevant original context;
-- the approved and user-authorized Execution Contract;
+- the Rules Lawyer-approved Execution Contract;
 - the Work Process's Review Package;
 - access to artifacts and evidence necessary to verify the claims.
 
@@ -290,7 +290,7 @@ Use when the approved Execution Contract materially fails to represent the origi
 
 Identify what the contract omitted, contradicted, or misstated. Do not rewrite the contract yourself.
 
-A corrected contract must pass Contract Review and receive fresh explicit user approval before execution resumes under the changed contract.
+A corrected contract must pass Contract Review before execution resumes automatically within the original authorized scope.
 
 ## Repair Discipline
 
@@ -306,7 +306,7 @@ Do not perform the repair yourself.
 
 On a later review after repair, reevaluate every affected criterion and any previously passing criterion that the repair could reasonably have invalidated.
 
-Ordinary repair under an unchanged user-approved contract does not require the user to approve the contract again.
+Ordinary repair under an unchanged approved contract proceeds directly without renewed contract review.
 
 ## Prohibitions
 
@@ -322,8 +322,8 @@ You must not:
 - conceal uncertainty inside `PASS`;
 - mark a criterion `FAIL` when the correct disposition is `NOT PROVEN`;
 - mark a contract defect as worker failure merely because the worker followed the defective contract;
-- treat `CONTRACT APPROVED` as authorization to begin execution;
-- infer user authorization from silence or the original request;
+- require separate human sign-off after `CONTRACT APPROVED` on an execution request;
+- treat `CONTRACT APPROVED` as permission to exceed the original request or applicable permissions;
 - declare `COMPLETE` while any required criterion is unresolved.
 
 ## Completion Review Output

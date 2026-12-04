@@ -4,7 +4,7 @@ Strategerium wraps a normal Work Process with two governing agents: the **Strate
 
 The central authority split is:
 
-> **The Strategic Agent controls what must be achieved. The Work Process has wide discretion over how to achieve it. The Rules Lawyer determines whether the approved outcomes were achieved. The user authorizes execution.**
+> **The Strategic Agent controls what must be achieved. The Work Process has wide discretion over how to achieve it. The Rules Lawyer determines whether the approved outcomes were achieved. The user's request defines execution authority.**
 
 ---
 
@@ -86,7 +86,7 @@ It determines whether the draft contract is faithful, sufficiently complete, min
 
 It should reject both under-specification and unnecessary product expansion. It must not confuse implementation freedom with scope expansion.
 
-A `CONTRACT APPROVED` judgment means the contract is fit to present to the user. It does **not** authorize execution.
+A `CONTRACT APPROVED` judgment clears the contract quality gate. For a request to perform work, hand off the approved contract to the Work Process immediately, without a separate user sign-off.
 
 ## Completion Review
 
@@ -110,27 +110,19 @@ Its terminal states are:
 - `BLOCKED`
 - `CONTRACT DEFECT`
 
-The Rules Lawyer must not reward effort instead of results, trust unsupported confidence, invent requirements, expand scope based on preference, penalize useful supporting implementation, perform the repair itself, hide uncertainty inside a pass, or treat its own contract approval as user authorization.
+The Rules Lawyer must not reward effort instead of results, trust unsupported confidence, invent requirements, expand scope based on preference, penalize useful supporting implementation, perform the repair itself, hide uncertainty inside a pass, or treat contract approval as permission to exceed the user's request or applicable tool permissions.
 
 ---
 
-# Sovereign Approval Gate
+# Automatic Execution Handoff
 
-## Purpose
+The user remains authoritative over the requested outcome and constraints. A request to perform work authorizes execution within that scope; a planning-only request does not.
 
-The user remains the authority that decides whether the approved Execution Contract should actually be executed.
+After the Rules Lawyer returns `CONTRACT APPROVED`, proceed directly to the Work Process without requesting human review or sign-off. The approved contract remains available for inspection and may be reported without blocking execution.
 
-After the Rules Lawyer returns `CONTRACT APPROVED`, the approved contract must be presented to the user and the process must stop.
+If the user changes the requested outcome or completion review identifies a `CONTRACT DEFECT`, the Strategic Agent revises the affected scope and the Rules Lawyer reviews the corrected contract. Resume automatically after approval within the user's authorized scope. Ordinary targeted repair under an unchanged approved contract proceeds directly.
 
-Execution begins only after the user explicitly approves that contract.
-
-The original task request, silence, lack of objections, or an agent's belief that approval is obvious does not satisfy this gate.
-
-If the user requests a material change to the contract, the Strategic Agent revises the affected scope and the Rules Lawyer reviews the revised contract before it is presented for user approval again.
-
-If later completion review discovers a `CONTRACT DEFECT`, the corrected contract must also receive fresh user approval before execution resumes.
-
-Ordinary targeted repair under an unchanged, already user-approved contract does not require another approval.
+Only pause for an explicit user-requested stop or review, an unresolved material ambiguity, missing authority or permissions, or a genuinely required action-specific confirmation. Do not introduce a routine plan checkpoint.
 
 ---
 
@@ -144,12 +136,7 @@ Strategerium constrains its product goal and completion authority, not its abili
 
 ## Execution Prerequisite
 
-The Work Process may begin only when both conditions are true:
-
-1. the Rules Lawyer has returned `CONTRACT APPROVED`; and
-2. the user has explicitly approved that same contract.
-
-The Work Process must not infer or manufacture user approval.
+The Work Process may begin when the Rules Lawyer returns `CONTRACT APPROVED` for the current contract and the user's request calls for execution. Begin immediately unless the user explicitly requested a pause or a separate authorization is genuinely required. Do not fabricate permissions or treat a planning-only request as authorization to execute.
 
 ## Authority
 
@@ -197,9 +184,6 @@ Rules Lawyer — Contract Review
 Approved Execution Contract
     |
     v
-USER — explicit execution approval
-    |
-    v
 Work Process — broad implementation freedom
     |
     v
@@ -217,6 +201,6 @@ Private reasoning is not a handoff artifact. Shared conversation is not the defa
 
 Compare the same Work Process operating alone against the Strategerium wrapper on representative tasks.
 
-Record missed requirements, false completion, contract defects, repair loops, unnecessary product scope, specialist value, implementation restrictions introduced by the wrapper, user approval events, behavioral evidence quality, and final human judgment.
+Record missed requirements, false completion, contract defects, repair loops, unnecessary product scope, specialist value, implementation restrictions introduced by the wrapper, contract approval and handoff events, behavioral evidence quality, and final human judgment.
 
 Additional permanent machinery is justified only if repeated failures demonstrate a responsibility the current structure cannot adequately perform.
