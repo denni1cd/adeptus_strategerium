@@ -20,6 +20,9 @@ On a request to perform work, implementation begins automatically after Rules La
 - [Strategic Agent prompt](prompts/strategic_agent.md) — creates the execution contract
 - [Rules Lawyer prompt](prompts/rules_lawyer.md) — reviews contracts and outcomes
 - [Specialist prompt](prompts/specialist.md) — optional focused advisory research
+- [Codex skill package](.agents/skills/strategerium/SKILL.md) — installable workflow with the current contract handoff and review policy
+
+The skill is self-contained under `.agents/skills/strategerium`; its reference prompts mirror the canonical files under `prompts/` and should be kept aligned when those files change.
 
 ## Development status
 

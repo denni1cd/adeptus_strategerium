@@ -1,0 +1,7 @@
+interface:
+  display_name: "Strategerium"
+  short_description: "Contract review and independent completion verification"
+  default_prompt: "Use $strategerium to govern a complex task with contract review, direct handoff after Rules Lawyer approval, and independent completion review. Commissioned Imperium Thirdus may invoke it within the Emperor's objective."
+
+policy:
+  allow_implicit_invocation: false
